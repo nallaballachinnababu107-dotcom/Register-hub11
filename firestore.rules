@@ -1,0 +1,327 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Reusable Hardened Primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email_verified == true &&
+          (
+            request.auth.token.email == 'incometaxserviceshyd@gmail.com' ||
+            request.auth.token.email == 'nallaballachinnababu107@gmail.com'
+          )
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidDateStr(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidArtworkKey(k) {
+      return k in ['new_year', 'sankranti', 'patriotic', 'ugadi_dussehra', 'holi', 'eid', 'diwali'];
+    }
+
+    function isValidImagePayload(source, url) {
+      return (source == 'preset' && url is string && url.size() == 0) ||
+        (
+          source == 'upload' &&
+          url is string &&
+          url.size() > 24 &&
+          url.size() <= 350000 &&
+          (
+            url[0:23] == 'data:image/jpeg;base64,' ||
+            url[0:22] == 'data:image/png;base64,' ||
+            url[0:23] == 'data:image/webp;base64,'
+          )
+        );
+    }
+
+    function isValidReferenceId(refId) {
+      return refId is string && refId.size() >= 5 && refId.size() <= 32 && refId.matches('^RH-\\d{4}-\\d{4,6}$');
+    }
+
+    function isValidMobile(m) {
+      return m is string && m.size() == 10 && m.matches('^[6-9]\\d{9}$');
+    }
+
+    function isValidAppStatus(st) {
+      return st in [
+        'Enquiry Received',
+        'Documents Pending',
+        'Documents Verified',
+        'Application In Preparation',
+        'Application Submitted',
+        'Under Government Processing',
+        'Approved',
+        'Completed'
+      ];
+    }
+
+    // ---- Validation Blueprints (Anti-Update-Gap) ----
+    function isValidCustomPoster(data, posterId) {
+      return data.keys().hasAll([
+          'id', 'enabled', 'source', 'badge', 'title', 'highlightText',
+          'shortLabel', 'message', 'offerText', 'imageSource', 'imageUrl',
+          'artworkKey', 'showImageOnly', 'buttonLabel', 'whatsappText',
+          'startDate', 'endDate', 'delayMs', 'createdByUid', 'createdAtMs',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'enabled', 'source', 'badge', 'title', 'highlightText',
+          'shortLabel', 'message', 'offerText', 'imageSource', 'imageUrl',
+          'artworkKey', 'showImageOnly', 'buttonLabel', 'whatsappText',
+          'startDate', 'endDate', 'delayMs', 'createdByUid', 'createdAtMs',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == posterId &&
+        data.enabled is bool &&
+        data.source == 'custom' &&
+        data.badge is string && data.badge.size() <= 120 &&
+        data.title is string && data.title.size() <= 120 &&
+        data.highlightText is string && data.highlightText.size() <= 120 &&
+        data.shortLabel is string && data.shortLabel.size() <= 40 &&
+        data.message is string && data.message.size() <= 600 &&
+        data.offerText is string && data.offerText.size() <= 240 &&
+        data.imageSource in ['preset', 'upload'] &&
+        isValidImagePayload(data.imageSource, data.imageUrl) &&
+        isValidArtworkKey(data.artworkKey) &&
+        data.showImageOnly is bool &&
+        data.buttonLabel is string && data.buttonLabel.size() <= 60 &&
+        data.whatsappText is string && data.whatsappText.size() <= 400 &&
+        isValidDateStr(data.startDate) &&
+        isValidDateStr(data.endDate) &&
+        data.startDate <= data.endDate &&
+        data.delayMs is number && data.delayMs >= 0 && data.delayMs <= 10000 &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        data.createdAtMs is number && data.createdAtMs > 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFestivalSettings(data) {
+      return data.keys().hasAll(['disabledFestivalIds', 'updatedByUid', 'updatedAt']) &&
+        data.keys().hasOnly(['disabledFestivalIds', 'updatedByUid', 'updatedAt']) &&
+        data.disabledFestivalIds is list &&
+        data.disabledFestivalIds.size() <= 100 &&
+        (data.disabledFestivalIds.size() == 0 || (data.disabledFestivalIds[0] is string && data.disabledFestivalIds[0].size() <= 128)) &&
+        data.updatedByUid is string && data.updatedByUid.size() >= 1 && data.updatedByUid.size() <= 128 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll([
+          'referenceNumber', 'customerName', 'mobileNumber', 'email',
+          'serviceCategory', 'selectedService', 'businessName', 'city',
+          'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceNumber', 'customerName', 'mobileNumber', 'email',
+          'serviceCategory', 'selectedService', 'businessName', 'city',
+          'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidReferenceId(data.referenceNumber) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        isValidMobile(data.mobileNumber) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.serviceCategory is string && data.serviceCategory.size() <= 120 &&
+        data.selectedService is string && data.selectedService.size() <= 160 &&
+        data.businessName is string && data.businessName.size() <= 160 &&
+        data.city is string && data.city.size() <= 80 &&
+        data.message is string && data.message.size() <= 1000 &&
+        data.status in ['New', 'In Progress', 'Contacted', 'Completed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'applicationId', 'customerName', 'mobileNumber', 'email',
+          'serviceName', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'applicationId', 'customerName', 'mobileNumber', 'email',
+          'serviceName', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidReferenceId(data.applicationId) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        isValidMobile(data.mobileNumber) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.serviceName is string && data.serviceName.size() <= 200 &&
+        isValidAppStatus(data.status) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidApplicationStatus(data, applicationId) {
+      return data.keys().hasAll(['applicationId', 'serviceName', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['applicationId', 'serviceName', 'status', 'createdAt', 'updatedAt']) &&
+        isValidReferenceId(data.applicationId) &&
+        data.applicationId == applicationId &&
+        data.serviceName is string && data.serviceName.size() <= 200 &&
+        isValidAppStatus(data.status) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---- 1. Custom Festival & Offer Posters ----
+    match /custom_posters/{posterId} {
+      // Public visitors may only read enabled posters; admins can also inspect paused posters
+      allow get: if isValidId(posterId) && (existing().enabled == true || isAdmin());
+      allow list: if resource.data.enabled == true || isAdmin();
+
+      // Only verified admins can create, update, or delete posters
+      allow create: if isSignedIn() &&
+        isValidId(posterId) &&
+        isValidCustomPoster(incoming(), posterId) &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(posterId) &&
+        isValidCustomPoster(incoming(), posterId) &&
+        incoming().id == existing().id &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'enabled', 'badge', 'title', 'highlightText', 'shortLabel',
+          'message', 'offerText', 'imageSource', 'imageUrl', 'artworkKey',
+          'showImageOnly', 'buttonLabel', 'whatsappText', 'startDate',
+          'endDate', 'delayMs', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(posterId) && isAdmin();
+    }
+
+    // ---- 2. Global Auto Festival Settings ----
+    match /festival_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'global';
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+        isValidId(settingId) &&
+        settingId == 'global' &&
+        isValidFestivalSettings(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(settingId) &&
+        settingId == 'global' &&
+        isValidFestivalSettings(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'disabledFestivalIds', 'updatedByUid', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if false;
+    }
+
+    // ---- 3. Customer Enquiries (PII protected) ----
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().status == 'New' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().referenceNumber == existing().referenceNumber &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(enquiryId) && isAdmin();
+    }
+
+    // ---- 4. Full Customer Applications (PII protected) ----
+    match /applications/{applicationDocId} {
+      allow get: if isValidId(applicationDocId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(applicationDocId) &&
+        isValidApplication(incoming()) &&
+        incoming().status == 'Enquiry Received' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(applicationDocId) &&
+        isValidApplication(incoming()) &&
+        incoming().applicationId == existing().applicationId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(applicationDocId) && isAdmin();
+    }
+
+    // ---- 5. Non-PII Public Application Status Tracking ----
+    match /application_status/{applicationId} {
+      // Exact reference lookup only; no enumeration via list
+      allow get: if isValidReferenceId(applicationId);
+      allow list: if isAdmin();
+
+      allow create: if isValidReferenceId(applicationId) &&
+        isValidApplicationStatus(incoming(), applicationId) &&
+        incoming().status == 'Enquiry Received' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn() &&
+        isValidReferenceId(applicationId) &&
+        isValidApplicationStatus(incoming(), applicationId) &&
+        incoming().applicationId == existing().applicationId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+
+      allow delete: if isSignedIn() && isValidReferenceId(applicationId) && isAdmin();
+    }
+
+    // ---- 6. Trusted Admin Allowlist (Read-only from client) ----
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}

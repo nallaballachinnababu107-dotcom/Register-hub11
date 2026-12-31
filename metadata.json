@@ -1,0 +1,6 @@
+{
+  "name": "Register Hub - All Business Services Under One Roof",
+  "description": "GST, Business Registration, Tax Consultancy, MSME, Labour Licence, FSSAI, and Documentation Services in Hyderabad, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

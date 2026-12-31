@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "CustomPoster": {
+      "title": "CustomPoster",
+      "description": "Owner-uploaded custom festival or offer poster synced live across all visitors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enabled": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["custom"] },
+        "badge": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 120 },
+        "highlightText": { "type": "string", "maxLength": 120 },
+        "shortLabel": { "type": "string", "maxLength": 40 },
+        "message": { "type": "string", "maxLength": 600 },
+        "offerText": { "type": "string", "maxLength": 240 },
+        "imageSource": { "type": "string", "enum": ["preset", "upload"] },
+        "imageUrl": { "type": "string", "maxLength": 350000 },
+        "artworkKey": {
+          "type": "string",
+          "enum": ["new_year", "sankranti", "patriotic", "ugadi_dussehra", "holi", "eid", "diwali"]
+        },
+        "showImageOnly": { "type": "boolean" },
+        "buttonLabel": { "type": "string", "maxLength": 60 },
+        "whatsappText": { "type": "string", "maxLength": 400 },
+        "startDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "delayMs": { "type": "number" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "enabled",
+        "source",
+        "badge",
+        "title",
+        "highlightText",
+        "shortLabel",
+        "message",
+        "offerText",
+        "imageSource",
+        "imageUrl",
+        "artworkKey",
+        "showImageOnly",
+        "buttonLabel",
+        "whatsappText",
+        "startDate",
+        "endDate",
+        "delayMs",
+        "createdByUid",
+        "createdAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FestivalSettings": {
+      "title": "FestivalSettings",
+      "description": "Global owner toggle settings for built-in Indian calendar festival popups.",
+      "type": "object",
+      "properties": {
+        "disabledFestivalIds": { "type": "array", "description": "Bounded list (max 100) of auto festival IDs turned off by the owner." },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["disabledFestivalIds", "updatedByUid", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer service enquiry submitted via website forms (contains PII; readable only by verified admins).",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^RH-\\d{4}-\\d{4,6}$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[6-9]\\d{9}$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "serviceCategory": { "type": "string", "maxLength": 120 },
+        "selectedService": { "type": "string", "maxLength": 160 },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["New", "In Progress", "Contacted", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "referenceNumber",
+        "customerName",
+        "mobileNumber",
+        "email",
+        "serviceCategory",
+        "selectedService",
+        "businessName",
+        "city",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Customer application record with contact PII (readable only by verified admins).",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^RH-\\d{4}-\\d{4,6}$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobileNumber": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[6-9]\\d{9}$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "serviceName": { "type": "string", "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Enquiry Received",
+            "Documents Pending",
+            "Documents Verified",
+            "Application In Preparation",
+            "Application Submitted",
+            "Under Government Processing",
+            "Approved",
+            "Completed"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "applicationId",
+        "customerName",
+        "mobileNumber",
+        "email",
+        "serviceName",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ApplicationStatus": {
+      "title": "ApplicationStatus",
+      "description": "Non-PII public lookup record keyed by reference number for application status tracking.",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^RH-\\d{4}-\\d{4,6}$" },
+        "serviceName": { "type": "string", "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Enquiry Received",
+            "Documents Pending",
+            "Documents Verified",
+            "Application In Preparation",
+            "Application Submitted",
+            "Under Government Processing",
+            "Approved",
+            "Completed"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationId", "serviceName", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist entry managed out-of-band in Firebase Console.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/custom_posters/{posterId}": {
+      "schema": { "$ref": "#/entities/CustomPoster" },
+      "description": "Live custom festival and offer posters uploaded by the verified owner."
+    },
+    "/festival_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/FestivalSettings" },
+      "description": "Global owner toggle settings for built-in Indian calendar festivals (doc id: global)."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer enquiries with contact PII (write-only for public, readable only by verified admins)."
+    },
+    "/applications/{applicationDocId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Full customer application records with PII (write-only for public, readable only by verified admins)."
+    },
+    "/application_status/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationStatus" },
+      "description": "Non-PII tracking milestones fetched by exact reference number (no list queries)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin UID allowlist (read by self/admin, writes blocked from client SDK)."
+    }
+  }
+}

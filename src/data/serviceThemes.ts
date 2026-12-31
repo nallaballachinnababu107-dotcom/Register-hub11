@@ -1,0 +1,188 @@
+export interface ServiceTheme {
+  headerBar: string;
+  cardBg: string;
+  border: string;
+  bottomEdge: string;
+  hoverShadow: string;
+  iconBg: string;
+  iconShadow: string;
+  titleText: string;
+  hoverTitle: string;
+  checkColor: string;
+  featureBg: string;
+  badgeBg: string;
+  badgeText: string;
+  primaryBtn: string;
+  primaryBtnShadow: string;
+  secondaryBtn: string;
+  glowBlob: string;
+  numberText: string;
+}
+
+export const SERVICE_THEMES: Record<string, ServiceTheme> = {
+  'gst-services': {
+    headerBar: 'from-[#17365D] via-[#1D4ED8] to-[#3B82F6]',
+    cardBg: 'from-white via-blue-50/70 to-blue-100/50',
+    border: 'border-blue-200 hover:border-blue-500',
+    bottomEdge: 'border-b-[#1D4ED8]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(29,78,216,0.38)]',
+    iconBg: 'from-[#1D4ED8] to-[#17365D]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(29,78,216,0.55),inset_0_2px_0_rgba(255,255,255,0.35)]',
+    titleText: 'text-[#102A4C]',
+    hoverTitle: 'group-hover:text-[#1D4ED8]',
+    checkColor: 'text-[#1D4ED8]',
+    featureBg: 'bg-white/85 border-blue-100',
+    badgeBg: 'bg-blue-600',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#1E3A8A] active:shadow-[0_1px_0_#1E3A8A]',
+    secondaryBtn: 'bg-white text-[#1D4ED8] border-blue-300 hover:bg-blue-50',
+    glowBlob: 'bg-blue-400/20',
+    numberText: 'text-blue-900/15',
+  },
+  'udyam-msme': {
+    headerBar: 'from-[#047857] via-[#059669] to-[#10B981]',
+    cardBg: 'from-white via-emerald-50/70 to-emerald-100/50',
+    border: 'border-emerald-200 hover:border-emerald-500',
+    bottomEdge: 'border-b-[#059669]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(5,150,105,0.38)]',
+    iconBg: 'from-[#10B981] to-[#065F46]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(5,150,105,0.55),inset_0_2px_0_rgba(255,255,255,0.35)]',
+    titleText: 'text-[#064E3B]',
+    hoverTitle: 'group-hover:text-[#059669]',
+    checkColor: 'text-[#059669]',
+    featureBg: 'bg-white/85 border-emerald-100',
+    badgeBg: 'bg-emerald-600',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#059669] hover:bg-[#047857] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#065F46] active:shadow-[0_1px_0_#065F46]',
+    secondaryBtn: 'bg-white text-[#047857] border-emerald-300 hover:bg-emerald-50',
+    glowBlob: 'bg-emerald-400/20',
+    numberText: 'text-emerald-900/15',
+  },
+  'labour-licence': {
+    headerBar: 'from-[#C2410C] via-[#EA580C] to-[#F28C28]',
+    cardBg: 'from-white via-orange-50/70 to-amber-100/50',
+    border: 'border-orange-200 hover:border-orange-500',
+    bottomEdge: 'border-b-[#EA580C]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(234,88,12,0.38)]',
+    iconBg: 'from-[#F28C28] to-[#C2410C]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(234,88,12,0.55),inset_0_2px_0_rgba(255,255,255,0.4)]',
+    titleText: 'text-[#7C2D12]',
+    hoverTitle: 'group-hover:text-[#EA580C]',
+    checkColor: 'text-[#EA580C]',
+    featureBg: 'bg-white/85 border-orange-100',
+    badgeBg: 'bg-orange-600',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#EA580C] hover:bg-[#C2410C] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#9A3412] active:shadow-[0_1px_0_#9A3412]',
+    secondaryBtn: 'bg-white text-[#C2410C] border-orange-300 hover:bg-orange-50',
+    glowBlob: 'bg-orange-400/25',
+    numberText: 'text-orange-900/15',
+  },
+  'business-registration': {
+    headerBar: 'from-[#4338CA] via-[#4F46E5] to-[#7C3AED]',
+    cardBg: 'from-white via-indigo-50/70 to-violet-100/50',
+    border: 'border-indigo-200 hover:border-indigo-500',
+    bottomEdge: 'border-b-[#4F46E5]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(79,70,229,0.38)]',
+    iconBg: 'from-[#6366F1] to-[#3730A3]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(79,70,229,0.55),inset_0_2px_0_rgba(255,255,255,0.35)]',
+    titleText: 'text-[#1E1B4B]',
+    hoverTitle: 'group-hover:text-[#4F46E5]',
+    checkColor: 'text-[#4F46E5]',
+    featureBg: 'bg-white/85 border-indigo-100',
+    badgeBg: 'bg-indigo-600',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#4F46E5] hover:bg-[#4338CA] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#312E81] active:shadow-[0_1px_0_#312E81]',
+    secondaryBtn: 'bg-white text-[#4338CA] border-indigo-300 hover:bg-indigo-50',
+    glowBlob: 'bg-indigo-400/20',
+    numberText: 'text-indigo-900/15',
+  },
+  'fssai-registration': {
+    headerBar: 'from-[#BE123C] via-[#E11D48] to-[#FB7185]',
+    cardBg: 'from-white via-rose-50/70 to-rose-100/50',
+    border: 'border-rose-200 hover:border-rose-500',
+    bottomEdge: 'border-b-[#E11D48]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(225,29,72,0.36)]',
+    iconBg: 'from-[#F43F5E] to-[#9F1239]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(225,29,72,0.5),inset_0_2px_0_rgba(255,255,255,0.35)]',
+    titleText: 'text-[#881337]',
+    hoverTitle: 'group-hover:text-[#E11D48]',
+    checkColor: 'text-[#E11D48]',
+    featureBg: 'bg-white/85 border-rose-100',
+    badgeBg: 'bg-rose-600',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#E11D48] hover:bg-[#BE123C] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#881337] active:shadow-[0_1px_0_#881337]',
+    secondaryBtn: 'bg-white text-[#BE123C] border-rose-300 hover:bg-rose-50',
+    glowBlob: 'bg-rose-400/20',
+    numberText: 'text-rose-900/15',
+  },
+  'income-tax': {
+    headerBar: 'from-[#0E7490] via-[#0891B2] to-[#06B6D4]',
+    cardBg: 'from-white via-cyan-50/70 to-sky-100/50',
+    border: 'border-cyan-200 hover:border-cyan-500',
+    bottomEdge: 'border-b-[#0891B2]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(8,145,178,0.38)]',
+    iconBg: 'from-[#06B6D4] to-[#155E75]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(8,145,178,0.55),inset_0_2px_0_rgba(255,255,255,0.35)]',
+    titleText: 'text-[#164E63]',
+    hoverTitle: 'group-hover:text-[#0891B2]',
+    checkColor: 'text-[#0891B2]',
+    featureBg: 'bg-white/85 border-cyan-100',
+    badgeBg: 'bg-cyan-700',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#0891B2] hover:bg-[#0E7490] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#155E75] active:shadow-[0_1px_0_#155E75]',
+    secondaryBtn: 'bg-white text-[#0E7490] border-cyan-300 hover:bg-cyan-50',
+    glowBlob: 'bg-cyan-400/20',
+    numberText: 'text-cyan-900/15',
+  },
+  'ca-consultancy': {
+    headerBar: 'from-[#7E22CE] via-[#9333EA] to-[#A855F7]',
+    cardBg: 'from-white via-purple-50/70 to-fuchsia-100/45',
+    border: 'border-purple-200 hover:border-purple-500',
+    bottomEdge: 'border-b-[#9333EA]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(147,51,234,0.36)]',
+    iconBg: 'from-[#A855F7] to-[#6B21A8]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(147,51,234,0.52),inset_0_2px_0_rgba(255,255,255,0.35)]',
+    titleText: 'text-[#581C87]',
+    hoverTitle: 'group-hover:text-[#9333EA]',
+    checkColor: 'text-[#9333EA]',
+    featureBg: 'bg-white/85 border-purple-100',
+    badgeBg: 'bg-purple-700',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#9333EA] hover:bg-[#7E22CE] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#581C87] active:shadow-[0_1px_0_#581C87]',
+    secondaryBtn: 'bg-white text-[#7E22CE] border-purple-300 hover:bg-purple-50',
+    glowBlob: 'bg-purple-400/20',
+    numberText: 'text-purple-900/15',
+  },
+  'documentation': {
+    headerBar: 'from-[#B45309] via-[#D97706] to-[#E6B44A]',
+    cardBg: 'from-white via-amber-50/80 to-yellow-100/55',
+    border: 'border-amber-300 hover:border-amber-500',
+    bottomEdge: 'border-b-[#D97706]',
+    hoverShadow: 'hover:shadow-[0_24px_45px_-12px_rgba(217,119,6,0.38)]',
+    iconBg: 'from-[#F59E0B] to-[#92400E]',
+    iconShadow: 'shadow-[0_12px_22px_-4px_rgba(217,119,6,0.52),inset_0_2px_0_rgba(255,255,255,0.4)]',
+    titleText: 'text-[#78350F]',
+    hoverTitle: 'group-hover:text-[#B45309]',
+    checkColor: 'text-[#B45309]',
+    featureBg: 'bg-white/85 border-amber-200',
+    badgeBg: 'bg-amber-600',
+    badgeText: 'text-white',
+    primaryBtn: 'bg-[#D97706] hover:bg-[#B45309] text-white',
+    primaryBtnShadow: 'shadow-[0_4px_0_#78350F] active:shadow-[0_1px_0_#78350F]',
+    secondaryBtn: 'bg-white text-[#B45309] border-amber-300 hover:bg-amber-50',
+    glowBlob: 'bg-amber-400/25',
+    numberText: 'text-amber-900/15',
+  },
+};
+
+export const DEFAULT_SERVICE_THEME: ServiceTheme = SERVICE_THEMES['gst-services'];
+
+export const SERVICE_THEME_LIST: ServiceTheme[] = Object.values(SERVICE_THEMES);
+
